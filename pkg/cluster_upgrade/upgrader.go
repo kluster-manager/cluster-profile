@@ -393,6 +393,8 @@ func applyUpgrade(ctx context.Context, kc client.Client, profileBinding *profile
 				hr.Spec.Values = &apiextensionsJSON
 			}
 			hr.Spec.Chart.Spec.Version = feature.Spec.Chart.Version
+			// Matches the install path (editor.SetChartInfo): Features since opscenter-features v2026.10.30 move creds from values to valuesFrom.
+			hr.Spec.ValuesFrom = feature_installer.ToFluxValuesFrom(feature.Spec.ValuesFrom)
 			if feature.Spec.Chart.Namespace != "" {
 				hr.Spec.TargetNamespace = feature.Spec.Chart.Namespace
 				hr.Spec.StorageNamespace = feature.Spec.Chart.Namespace

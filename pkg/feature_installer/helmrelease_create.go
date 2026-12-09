@@ -117,16 +117,21 @@ func FeatureValuesFrom(featureName string, profile *profilev1alpha1.ManagedClust
 			refs = spec.ValuesFrom
 		}
 	}
+	return ToFluxValuesFrom(refs)
+}
+
+func ToFluxValuesFrom(refs []uiapi.ValuesReference) []fluxhelm.ValuesReference {
 	if len(refs) == 0 {
 		return nil
 	}
 	valuesFrom := make([]fluxhelm.ValuesReference, 0, len(refs))
 	for _, vf := range refs {
 		valuesFrom = append(valuesFrom, fluxhelm.ValuesReference{
-			Kind:      vf.Kind,
-			Name:      vf.Name,
-			Optional:  vf.Optional,
-			ValuesKey: vf.ValuesKey,
+			Kind:       vf.Kind,
+			Name:       vf.Name,
+			Optional:   vf.Optional,
+			ValuesKey:  vf.ValuesKey,
+			TargetPath: vf.TargetPath,
 		})
 	}
 	return valuesFrom
